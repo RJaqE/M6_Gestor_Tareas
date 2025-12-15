@@ -1,0 +1,41 @@
+{% extends 'tareas/base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1>Mis Tareas</h1>
+        <p class="text-muted">Gestiona tus pendientes de forma sencilla.</p>
+    </div>
+    <div class="col-md-4 text-end align-self-center">
+        <a href="{% url 'crear_tarea' %}" class="btn btn-success">
+            + Nueva Tarea
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    {% for tarea in tareas %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ tarea.titulo }}</h5>
+                    <p class="card-text">{{ tarea.descripcion|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-white border-top-0 d-flex justify-content-between">
+                    <a href="{% url 'detalle_tarea' tarea.id %}" class="btn btn-outline-primary btn-sm">Ver Detalle</a>
+                    <a href="{% url 'eliminar_tarea' tarea.id %}" class="btn btn-outline-danger btn-sm" onclick="return confirm('¿Estás seguro de eliminar esta tarea?');">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center" role="alert">
+                <h4>¡No tienes tareas pendientes!</h4>
+                <p>Aprovecha y crea tu primera tarea ahora mismo.</p>
+                <a href="{% url 'crear_tarea' %}" class="btn btn-primary mt-2">Crear Tarea</a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'tareas/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'lista_tareas' %}">Mis Tareas</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Detalle #{{ tarea.id }}</li>
+            </ol>
+        </nav>
+
+        <div class="card shadow-lg border-0">
+            <div class="card-body p-5">
+                <h2 class="display-6 mb-4">{{ tarea.titulo }}</h2>
+                
+                <h6 class="text-muted text-uppercase fw-bold mb-3">Descripción</h6>
+                <div class="p-4 bg-light rounded border">
+                    <p class="mb-0">{{ tarea.descripcion|linebreaks }}</p>
+                </div>
+            </div>
+            <div class="card-footer bg-white p-3 d-flex justify-content-end gap-2">
+                <a href="{% url 'lista_tareas' %}" class="btn btn-outline-secondary">Volver al listado</a>
+                
+                <a href="{% url 'eliminar_tarea' tarea.id %}" 
+                   class="btn btn-danger"
+                   onclick="return confirm('¿Estás seguro de que quieres eliminar esta tarea definitivamente?');">
+                   Eliminar Tarea
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
